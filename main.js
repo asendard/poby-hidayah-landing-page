@@ -9,6 +9,37 @@
     el.rel = "noopener";
   });
 
+  // ---------------- Interactive Package Duration Selector (1 Hari & 1-5 Minggu) ----------------
+  document.querySelectorAll(".pkg").forEach((card) => {
+    const box = card.querySelector(".pkg__durations");
+    const cta = card.querySelector(".pkg__cta");
+    const ctaLabel = card.querySelector(".pkg__cta-label");
+    if (!box || !cta) return;
+
+    const pkgName = box.dataset.pkg;
+    const selectDuration = (pill) => {
+      box.querySelectorAll(".dur-pill").forEach((b) => {
+        const active = b === pill;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-checked", String(active));
+      });
+      const dur = pill.dataset.dur;
+      const bonus = pill.dataset.noBonus ? "" : (box.dataset.bonus || "");
+      if (ctaLabel) ctaLabel.textContent = pill.dataset.btn;
+      const msg = `Assalamualaikum Bu Hidayah, saya mau tanya rincian & biaya untuk *${pkgName} — Paket ${dur}*${bonus}.`;
+      cta.dataset.wa = msg;
+      cta.href = waLink(msg);
+    };
+
+    box.addEventListener("click", (e) => {
+      const pill = e.target.closest(".dur-pill");
+      if (pill) selectDuration(pill);
+    });
+
+    const initial = box.querySelector(".dur-pill.is-active");
+    if (initial) selectDuration(initial);
+  });
+
   // ---------------- Treatment tabs (all paired with real curated photos) ----------------
   const TREATMENTS = [
     {
@@ -19,7 +50,7 @@
       alt: "Bayi berenang ceria saat sesi Swim Baby di Poby Hidayah",
       desc: "Perawatan menyeluruh untuk bayi baru lahir hingga 12 bulan—aman, steril, dan merangsang tumbuh kembang optimal.",
       items: [
-        "Paket Newborn Care 7 Hari",
+        "Paket Newborn (1 Hari & 1–5 Minggu)",
         "Massage Bayi & Swim Baby",
         "Baby Gym Ball (Stimulasi Motorik)",
         "Jemur Bayi Pagi & Oral Hygiene",
@@ -54,7 +85,7 @@
       alt: "Pemakaian bengkung pasca melahirkan bersama Bidan",
       desc: "Pendampingan pemulihan Ibu sehabis melahirkan (normal maupun operasi SC) langsung di rumah agar perut kembali kencang dan ASI lancar.",
       items: [
-        "Paket Postnatal Treatment 30 Hari",
+        "Paket Lengkap Nifas & Bayi (1 Hari & 1–5 Minggu)",
         "Massage Nifas Pemulihan Tubuh",
         "Pemakaian Bengkung (Normal / SC)",
         "Perawatan Luka Post OP / Jahitan",
