@@ -198,7 +198,7 @@
   const lbCap = $("lightbox-cap");
   const closeLb = () => { lb.hidden = true; lbImg.src = ""; };
 
-  document.querySelectorAll(".gal").forEach((el) => {
+  document.querySelectorAll(".gal, [data-full]").forEach((el) => {
     el.tabIndex = 0;
     const open = () => {
       lbImg.src = el.dataset.full;
